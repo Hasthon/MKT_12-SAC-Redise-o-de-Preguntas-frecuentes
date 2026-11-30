@@ -712,12 +712,14 @@ const Faq = () => {
         <section className="faq-shortcuts-section">
           <div className="faq-shortcuts-grid">
             <div className="faq-shortcut-card">
-              <div className="faq-shortcut-img-wrapper">
-                <img src="/packing_recommendations.jpg" alt="Recomendaciones de Embalaje" />
-              </div>
-              <div className="faq-shortcut-content">
-                <h4 className="faq-shortcut-title">Recomendaciones de Embalaje</h4>
-                <p className="faq-shortcut-desc">Aprende a embalar como un experto para proteger tu envío.</p>
+              <div className="faq-shortcut-top">
+                <div className="faq-shortcut-img-wrapper">
+                  <img src="/packing_recommendations.jpg" alt="Recomendaciones de Embalaje" />
+                </div>
+                <div className="faq-shortcut-content">
+                  <h4 className="faq-shortcut-title">Recomendaciones de Embalaje</h4>
+                  <p className="faq-shortcut-desc">Aprende a embalar como un experto para proteger tu envío.</p>
+                </div>
               </div>
               <div className="faq-shortcut-action">
                 <a href="#recomendaciones" className="faq-shortcut-link">
@@ -728,12 +730,14 @@ const Faq = () => {
             </div>
 
             <div className="faq-shortcut-card">
-              <div className="faq-shortcut-img-wrapper">
-                <img src="/prohibited_cargo.jpg" alt="Carga Prohibida" />
-              </div>
-              <div className="faq-shortcut-content">
-                <h4 className="faq-shortcut-title">Carga Prohibida</h4>
-                <p className="faq-shortcut-desc">¡Descubre qué artículos no puedes enviar!</p>
+              <div className="faq-shortcut-top">
+                <div className="faq-shortcut-img-wrapper">
+                  <img src="/prohibited_cargo.jpg" alt="Carga Prohibida" />
+                </div>
+                <div className="faq-shortcut-content">
+                  <h4 className="faq-shortcut-title">Carga Prohibida</h4>
+                  <p className="faq-shortcut-desc">¡Descubre qué artículos no puedes enviar!</p>
+                </div>
               </div>
               <div className="faq-shortcut-action">
                 <a href="#carga-prohibida" className="faq-shortcut-link">
@@ -744,28 +748,14 @@ const Faq = () => {
             </div>
 
             <div className="faq-shortcut-card">
-              <div className="faq-shortcut-img-wrapper">
-                <img src="/oversized_cargo.jpg" alt="Carga Sobredimensionada" />
-              </div>
-              <div className="faq-shortcut-content">
-                <h4 className="faq-shortcut-title">Carga Sobredimensionada</h4>
-                <p className="faq-shortcut-desc">Como asegurar carga sobredimensionada.</p>
-              </div>
-              <div className="faq-shortcut-action">
-                <a href="#carga-sobredimensionada" className="faq-shortcut-link">
-                  <span>Ver más detalles</span>
-                  <ChevronRight size={16} className="faq-shortcut-arrow" />
-                </a>
-              </div>
-            </div>
-
-            <div className="faq-shortcut-card">
-              <div className="faq-shortcut-img-wrapper">
-                <img src="/crear_reclamo.jpg" alt="Crear Reclamo" />
-              </div>
-              <div className="faq-shortcut-content">
-                <h4 className="faq-shortcut-title">Crear Reclamo</h4>
-                <p className="faq-shortcut-desc">Gestiona tus reclamos de manera rápida y efectiva.</p>
+              <div className="faq-shortcut-top">
+                <div className="faq-shortcut-img-wrapper">
+                  <img src="/crear_reclamo.jpg" alt="Crear Reclamo" />
+                </div>
+                <div className="faq-shortcut-content">
+                  <h4 className="faq-shortcut-title">Crear Reclamo</h4>
+                  <p className="faq-shortcut-desc">Gestiona tus reclamos de manera rápida y efectiva.</p>
+                </div>
               </div>
               <div className="faq-shortcut-action">
                 <a href="#crear-reclamo" className="faq-shortcut-link">
