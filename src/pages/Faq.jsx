@@ -437,7 +437,7 @@ const Faq = () => {
   const categoriesWithMatches = categories.filter(cat => getCategoryMatchCount(cat.id) > 0);
 
   // Manejar cambio de categoría y scroll en móvil/tablet
-  const handleCategoryClick = (categoryId, event) => {
+  const handleCategoryClick = (categoryId) => {
     // Si el usuario estaba arrastrando con el ratón horizontalmente, ignorar el clic
     if (isDraggingActiveRef.current) {
       return;
@@ -447,11 +447,11 @@ const Faq = () => {
     setOpenFaqId(null);
 
     // Desplazar suavemente la categoría seleccionada al centro en tablet/móvil
-    if (event?.currentTarget && sidebarRef.current) {
-      const card = event.currentTarget;
+    if (sidebarRef.current) {
       const sidebar = sidebarRef.current;
+      const card = sidebar.querySelector(`[data-category-id="${categoryId}"]`);
 
-      if (sidebar.scrollWidth > sidebar.clientWidth) {
+      if (card && sidebar.scrollWidth > sidebar.clientWidth) {
         const cardLeft = card.offsetLeft;
         const cardWidth = card.offsetWidth;
         const sidebarWidth = sidebar.clientWidth;
@@ -594,42 +594,59 @@ const Faq = () => {
         {/* Sidebar and Questions Layout */}
         <div className="faq-content-layout">
           {/* Categories Sidebar */}
-          <aside
-            ref={sidebarRef}
-            className="faq-sidebar"
-            onMouseDown={handleMouseDown}
-            onDragStart={(e) => e.preventDefault()}
-          >
-            {categories.map((category) => {
-              const IconComponent = category.icon;
-              const totalCount = faqData.filter(faq => faq.category === category.id).length;
-              const matchCount = getCategoryMatchCount(category.id);
-              const hasMatches = hasSearch && matchCount > 0;
-              const noMatches = hasSearch && matchCount === 0;
+          <div className="faq-sidebar-column">
+            <aside
+              ref={sidebarRef}
+              className="faq-sidebar"
+              onMouseDown={handleMouseDown}
+              onDragStart={(e) => e.preventDefault()}
+            >
+              {categories.map((category) => {
+                const IconComponent = category.icon;
+                const totalCount = faqData.filter(faq => faq.category === category.id).length;
+                const matchCount = getCategoryMatchCount(category.id);
+                const hasMatches = hasSearch && matchCount > 0;
+                const noMatches = hasSearch && matchCount === 0;
 
-              return (
-                <div
-                  key={category.id}
-                  className={`faq-category-card ${activeCategory === category.id ? 'active' : ''} ${hasMatches ? 'has-matches' : ''} ${noMatches ? 'no-matches' : ''}`}
-                  onClick={(e) => handleCategoryClick(category.id, e)}
-                  title={hasMatches ? `${matchCount} coincidencias encontradas` : undefined}
-                >
-                  <div className="faq-category-icon-wrapper">
-                    <IconComponent size={20} />
+                return (
+                  <div
+                    key={category.id}
+                    data-category-id={category.id}
+                    className={`faq-category-card ${activeCategory === category.id ? 'active' : ''} ${hasMatches ? 'has-matches' : ''} ${noMatches ? 'no-matches' : ''}`}
+                    onClick={() => handleCategoryClick(category.id)}
+                    title={hasMatches ? `${matchCount} coincidencias encontradas` : undefined}
+                  >
+                    <div className="faq-category-icon-wrapper">
+                      <IconComponent size={18} />
+                    </div>
+                    <div className="faq-category-info">
+                      <span className="faq-category-name">{category.name}</span>
+                      <span className={`faq-category-count ${hasMatches ? 'badge-match' : ''}`}>
+                        {hasSearch ? matchCount : totalCount}
+                      </span>
+                    </div>
                   </div>
-                  <div className="faq-category-info">
-                    <span className="faq-category-name">{category.name}</span>
-                    <span className={`faq-category-count ${hasMatches ? 'badge-match' : ''}`}>
-                      {hasSearch ? matchCount : totalCount}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </aside>
+                );
+              })}
+            </aside>
+
+            {/* Mobile Carousel Dots Indicator */}
+            <div className="faq-mobile-dots" role="tablist" aria-label="Indicador de categorías">
+              {categories.map((category) => (
+                <button
+                  key={`dot-${category.id}`}
+                  type="button"
+                  className={`faq-mobile-dot ${activeCategory === category.id ? 'active' : ''}`}
+                  onClick={() => handleCategoryClick(category.id)}
+                  aria-label={`Ver categoría ${category.name}`}
+                  aria-selected={activeCategory === category.id}
+                />
+              ))}
+            </div>
+          </div>
 
           {/* Right Column: Accordion Questions */}
-          <section className="faq-accordion-section" style={{ margin: 0 }}>
+          <section className="faq-accordion-section">
             <div className="faq-accordion-header">
               <h3 className="faq-accordion-title">
                 {categories.find(c => c.id === activeCategory)?.name || 'Preguntas'}
